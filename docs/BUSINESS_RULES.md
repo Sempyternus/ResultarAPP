@@ -17,7 +17,7 @@ Reglas funcionales vigentes, numeradas, usadas por el motor de verificación. Hi
 - **BR-013** **Revancha:** sorteo adicional; premio principal por 6 aciertos. 🔎
 - **BR-014** **Siempre Sale:** premio que se reparte con el máximo de aciertos logrado aunque nadie llegue a 6. 🔎
 - **BR-015** **Premio Extra:** pozo adicional bajo condiciones del reglamento. 🔎 (detallar antes de implementar)
-- **BR-016** Verificación: por cada modalidad, aciertos = |números jugados ∩ números sorteados|; se compara contra la tabla de premios de esa modalidad y se informa el nivel; el monto sale del sorteo publicado (centavos).
+- **BR-016** Verificación: por cada modalidad, aciertos = |números jugados ∩ números sorteados|; se compara contra la tabla de premios de esa modalidad y se informa el nivel; el monto es el premio por ganador publicado en el sorteo (`<modalidad>_<aciertos>`), nunca un cálculo propio. Implementado: premian Tradicional/La Segunda con 4, 5, 6 y Revancha con 6 🔎; Siempre Sale con <6 queda indeterminado (depende de otros ganadores).
 
 ## Quiniela 🔎
 - **BR-020** Cada sorteo da **20 premios** (posiciones 1 a 20), cada uno un número de 4 cifras (0000–9999). El primero es la **cabeza**. 🔎
@@ -27,4 +27,5 @@ Reglas funcionales vigentes, numeradas, usadas por el motor de verificación. Hi
 - **BR-024** Acierto: las últimas N cifras del número jugado coinciden con las últimas N cifras del número sorteado en una posición dentro del rango apostado. 🔎
 - **BR-025** El premio = importe apostado × multiplicador oficial (depende de cifras, rango y jurisdicción; se modela como tabla configurable, en centavos). 🔎
 - **BR-026** Redoblona: **fuera del MVP**.
+- **BR-028** Sin tabla oficial de multiplicadores no se informa monto estimado (solo aciertos); con tabla, el premio es entero (centavos, redondeo hacia abajo).
 - **BR-027** Verificación: dado turno + jurisdicción + fecha, se compara la jugada contra los 20 números del sorteo guardado.

@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from resultarapp import __version__
+from resultarapp.api.checks import router as checks_router
 
 DISCLAIMER = (
     "ResultarAPP es informativa y no oficial. No vende boletas ni intermedia apuestas. "
@@ -12,6 +13,9 @@ app = FastAPI(
     version=__version__,
     description=DISCLAIMER,
 )
+
+
+app.include_router(checks_router)
 
 
 @app.get("/health")

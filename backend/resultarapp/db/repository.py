@@ -1,10 +1,10 @@
-from datetime import datetime
+from datetime import UTC, date, datetime, time, timedelta
 
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, col, select
 
 from resultarapp.db.tables import DrawRow, natural_key
-from resultarapp.domain import Draw, Game, Shift, VerificationStatus
+from resultarapp.domain import BUENOS_AIRES_TZ, Draw, Game, Shift, VerificationStatus
 
 
 class DuplicateDrawError(Exception):
@@ -32,6 +32,25 @@ class DrawRepository:
     ) -> Draw | None:
         key = natural_key(game.value, jurisdiction, shift.value if shift else None, drawn_at)
         row = self._find(key)
+        return row.to_domain() if row else None
+
+    def find_on_date(
+        self, game: Game, jurisdiction: str | None, shift: Shift | None, day: date
+    ) -> Draw | None:
+        """Sorteo cuyo día en Buenos Aires es `day` (el usuario piensa en fecha local, no UTC)."""
+        start = datetime.combine(day, time.min, BUENOS_AIRES_TZ).astimezone(UTC)
+        end = datetime.combine(day + timedelta(days=1), time.min, BUENOS_AIRES_TZ).astimezone(UTC)
+        stmt = (
+            select(DrawRow)
+            .where(DrawRow.game == game.value)
+            .where(col(DrawRow.drawn_at) >= start, col(DrawRow.drawn_at) < end)
+            .order_by(col(DrawRow.drawn_at).desc())
+        )
+        if jurisdiction is not None:
+            stmt = stmt.where(DrawRow.jurisdiction == jurisdiction)
+        if shift is not None:
+            stmt = stmt.where(DrawRow.shift == shift.value)
+        row = self.session.exec(stmt).first()
         return row.to_domain() if row else None
 
     def set_status(

@@ -26,9 +26,11 @@ Una sola lista, dividida en fases chicas. Marcar `[x]` al terminar; no borrar í
 - [ ] API de escritura para carga manual (requiere autenticación; hoy solo CLI)
 
 ## Fase 4 — Motor de verificación
-- [ ] Verificación Quini 6 (tradicional y modalidades)
-- [ ] Verificación Quiniela (cifras y rangos)
-- [ ] Endpoint `POST /checks` + revisión adversarial (dinero)
+- [x] Verificación Quini 6 (tradicional y modalidades)
+- [x] Verificación Quiniela (cifras y rangos; sin monto hasta tener tabla oficial)
+- [x] Endpoint `POST /checks`
+- [ ] Revisión adversarial formal de dinero/verificación (a pedido del PM)
+- [ ] Confirmar reglas 🔎 y tabla de pagos de Quiniela con reglamentos oficiales
 
 ## Fase 5 — App Android (sesión aparte)
 - [ ] Esqueleto según ADR-001

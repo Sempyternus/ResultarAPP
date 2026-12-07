@@ -3,7 +3,15 @@
 import json
 from datetime import UTC, datetime
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictInt,
+    field_validator,
+    model_validator,
+)
 
 from resultarapp.domain import Centavos, Game, Shift
 
@@ -46,7 +54,7 @@ class ManualDrawInput(BaseModel):
     jurisdiction: str | None = None
     shift: Shift | None = None
     drawn_at: AwareDatetime
-    results: dict[str, list[int]]
+    results: dict[str, list[StrictInt]]
     prizes_cents: dict[str, Centavos] = Field(default_factory=dict)
     source_url: str = Field(min_length=1, description="URL o referencia del extracto oficial")
 

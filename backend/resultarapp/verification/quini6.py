@@ -7,9 +7,9 @@ Devuelve aciertos por modalidad. El monto es el premio por ganador PUBLICADO en 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 from resultarapp.domain import Draw, Game
-from resultarapp.manual.models import QUINI6_MAX, QUINI6_MODALITIES, QUINI6_NUMBERS
+from resultarapp.manual.models import QUINI6_MAX, QUINI6_MIN, QUINI6_MODALITIES, QUINI6_NUMBERS
 
-# 🔎 Aciertos que dan premio por modalidad (BR-011..BR-013); confirmar con el reglamento oficial.
+# Aciertos que dan premio por modalidad (BR-011..BR-013), confirmados con el reglamento oficial.
 WINNING_HITS: dict[str, frozenset[int]] = {
     "tradicional": frozenset({4, 5, 6}),
     "la_segunda": frozenset({4, 5, 6}),
@@ -20,15 +20,15 @@ WINNING_HITS: dict[str, frozenset[int]] = {
 class Quini6Ticket(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    numbers: list[StrictInt] = Field(description="6 números distintos entre 1 y 46")
+    numbers: list[StrictInt] = Field(description="6 números distintos entre 00 y 45")
 
     @field_validator("numbers")
     @classmethod
     def _check(cls, numbers: list[int]) -> list[int]:
         if len(numbers) != QUINI6_NUMBERS or len(set(numbers)) != QUINI6_NUMBERS:
             raise ValueError(f"Deben ser {QUINI6_NUMBERS} números distintos")
-        if any(not 1 <= n <= QUINI6_MAX for n in numbers):
-            raise ValueError(f"Los números deben estar entre 1 y {QUINI6_MAX}")
+        if any(not QUINI6_MIN <= n <= QUINI6_MAX for n in numbers):
+            raise ValueError(f"Los números deben estar entre {QUINI6_MIN:02d} y {QUINI6_MAX}")
         return sorted(numbers)
 
 

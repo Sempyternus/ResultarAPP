@@ -15,11 +15,12 @@ from pydantic import (
 
 from resultarapp.domain import Centavos, Game, Shift
 
-# 🔎 Modalidades de Quini 6: 6 números de 1..46 cada una.
+# Modalidades de Quini 6: 6 números entre 00 y 45 cada una (BR-010, confirmado).
 # Premio Extra queda fuera hasta confirmar su regla (BR-015).
 QUINI6_MODALITIES = ("tradicional", "la_segunda", "revancha", "siempre_sale")
 QUINI6_NUMBERS = 6
-QUINI6_MAX = 46
+QUINI6_MIN = 0
+QUINI6_MAX = 45
 QUINIELA_KEY = "principal"
 QUINIELA_POSITIONS = 20
 QUINIELA_MAX = 9999
@@ -31,8 +32,10 @@ def _validate_quini6(results: dict[str, list[int]]) -> None:
     for name, numbers in results.items():
         if len(numbers) != QUINI6_NUMBERS or len(set(numbers)) != QUINI6_NUMBERS:
             raise ValueError(f"{name}: deben ser {QUINI6_NUMBERS} números distintos")
-        if any(not 1 <= n <= QUINI6_MAX for n in numbers):
-            raise ValueError(f"{name}: los números deben estar entre 1 y {QUINI6_MAX}")
+        if any(not QUINI6_MIN <= n <= QUINI6_MAX for n in numbers):
+            raise ValueError(
+                f"{name}: los números deben estar entre {QUINI6_MIN:02d} y {QUINI6_MAX}"
+            )
 
 
 def _validate_quiniela(results: dict[str, list[int]]) -> None:

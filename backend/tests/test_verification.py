@@ -77,7 +77,7 @@ def test_quini6_prize_is_none_when_draw_has_no_published_amount():
 
 @pytest.mark.parametrize(
     "bad",
-    [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 5], [0, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 47],
+    [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 5], [-1, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 46],
      [1, 2, 3, 4, 5, 6.0], [1, 2, 3, 4, 5, True], ["1", 2, 3, 4, 5, 6]],
 )  # fmt: skip
 def test_quini6_ticket_rejects_invalid_numbers(bad):

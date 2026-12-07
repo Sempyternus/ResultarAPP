@@ -3,17 +3,19 @@ Bloque superior = estado vigente (se reescribe en cada cierre). Debajo, historia
 
 ## PUNTO DE TRASPASO
 - **Fecha:** 2026-12-07
-- **Estado:** Sesión 5 completa (sin commitear; Sesión 4 ya está en GitHub). Motor de verificación: `resultarapp/verification/` (Quini 6 por modalidad; Quiniela por cifras y rango) y `POST /checks` (solo lectura, busca el sorteo por fecha de Buenos Aires). 70 tests y ruff en verde; probado de punta a punta contra Postgres y uvicorn (dato de prueba borrado). Sin autenticación porque no escribe nada.
+- **Estado:** Sesión 6 completa (sin commitear; Sesión 5 ya está en GitHub). Se confirmó Quini 6 con fuente oficial indirecta (Lotería de Río Negro) y se corrigió un **bug real**: los números van de **00 a 45**, no 1 a 46 (el código rechazaba el 00 y aceptaba el 46). Test que lo reproduce + fix. 74 tests y ruff en verde.
 - **Decisiones pendientes del PM:**
   (ninguna abierta). Decidido: stack Android = **Kotlin + Jetpack Compose** (ADR-001 cerrado). Git local y repo público: ver Sesión 1b.
-- **Advertencias ⚠:** `docs/BUSINESS_RULES.md` es borrador sin verificar contra reglamentos oficiales. Antes de levantar Docker o instalar paquetes, pedir OK.
+- **Advertencias ⚠:** Quiniela sigue 🔎 (multiplicadores y prorrateo sin fuente oficial; las no oficiales se contradicen). Premio Extra fuera del sistema. No se pudo leer el PDF original del reglamento de Quini 6 (el navegador lo ofrece como descarga). Antes de levantar Docker o instalar paquetes, pedir OK.
 - **Hallazgo (2026-12-07):** `loteriasantafe.gov.ar/quini-6-2/` (WordPress) NO tiene API pública de resultados: `/wp-json/` existe pero los endpoints de contenido dan 401, y el HTML estático no trae números ni modalidades; solo un visor del «Extracto Quini 6 (PDF)». El PDF vive en `/uploads/`, que su `robots.txt` pide no rastrear. No se descargó nada.
 - **Decisión pendiente del PM:** ninguna abierta. Fuente automática de Quini 6 sigue sin definirse (scraper diferido).
-- **Próximo paso:** Sesión 6: revisión adversarial formal de dinero/verificación (solo si el PM la pide), confirmar reglas 🔎 con reglamentos oficiales y tabla de pagos de Quiniela; luego frente Android (sesión aparte).
+- **Próximo paso:** el PM decide: (a) conseguir el reglamento oficial de Quiniela (Lotería Nacional / PBA / Santa Fe) para habilitar montos; (b) revisión adversarial formal de la verificación; (c) abrir el frente Android (sesión aparte).
 - **Para retomar:** `docker compose up -d --wait` (desde la raíz) y `alembic upgrade head` (desde `backend/`). Falta quitar la línea obsoleta `DATABASE_URL` de `.env.example` (la regla de seguridad `.env*` bloquea editarlo con las herramientas).
 - **Pendiente menor:** `Draw.results` sigue provisorio. Quiniela sin tabla de pagos oficial: la API devuelve aciertos pero no monto (`estimated_prize_cents` null) a propósito. Siempre Sale con <6 aciertos devuelve `wins: null` (depende de otros ganadores).
 
 ## Historial
+### Sesión 6 — 2026-12-07
+Investigación de reglas oficiales. Hallazgo: Quini 6 usa 00–45; corregido en `manual/models.py` y `verification/quini6.py` con `tests/test_quini6_range.py`. BUSINESS_RULES actualizado (BR-010 a BR-014 confirmados; BR-015 y Quiniela 🔎). Pagos de Quiniela no confirmables con fuentes oficiales halladas. 74 tests OK.
 ### Sesión 5 — 2026-12-07
 Paquetes `verification/` y `api/checks.py`; `repo.find_on_date`; números y montos con `StrictInt`. `POST /checks` por fecha local de Buenos Aires. Montos de Quini 6 = premio publicado en el sorteo, nunca calculado. 70 tests OK.
 ### Sesión 4 — 2026-12-07

@@ -30,7 +30,9 @@ Una sola lista, dividida en fases chicas. Marcar `[x]` al terminar; no borrar í
 - [x] Verificación Quiniela (cifras y rangos; sin monto hasta tener tabla oficial)
 - [x] Endpoint `POST /checks`
 - [ ] Revisión adversarial formal de dinero/verificación (a pedido del PM)
-- [ ] Confirmar reglas 🔎 y tabla de pagos de Quiniela con reglamentos oficiales
+- [x] Confirmar reglas de Quini 6 (00–45, premios por modalidad)
+- [ ] Confirmar reglamento y tabla de pagos de Quiniela con fuente oficial (PM/lotería)
+- [ ] Definir Premio Extra de Quini 6 con el reglamento vigente
 
 ## Fase 5 — App Android (sesión aparte)
 - [ ] Esqueleto según ADR-001

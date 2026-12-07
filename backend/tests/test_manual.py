@@ -62,8 +62,8 @@ def service(engine):
         [1, 2, 3, 4, 5],
         [1, 2, 3, 4, 5, 6, 7],
         [1, 1, 2, 3, 4, 5],
-        [0, 1, 2, 3, 4, 5],
-        [1, 2, 3, 4, 5, 47],
+        [-1, 1, 2, 3, 4, 5],
+        [1, 2, 3, 4, 5, 46],
     ],
 )
 def test_quini6_rejects_wrong_count_duplicates_and_out_of_range(bad_numbers):

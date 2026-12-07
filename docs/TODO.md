@@ -14,8 +14,9 @@ Una sola lista, dividida en fases chicas. Marcar `[x]` al terminar; no borrar í
 - [ ] Modelar jurisdicciones como entidad (hoy es un string libre)
 
 ## Fase 2 — Base de datos
-- [ ] `docker-compose.yml` solo PostgreSQL en 5435 (volumen propio) — pedir OK
-- [ ] Migraciones (Alembic) y repositorio de sorteos
+- [x] `docker-compose.yml` solo PostgreSQL en 5435 (volumen propio)
+- [x] Migraciones (Alembic) y repositorio de sorteos
+- [ ] Limpiar `DATABASE_URL` obsoleta de `.env.example`
 
 ## Fase 3 — Adaptadores (vertical slice)
 - [ ] Interfaz de adaptador + registro de plugins

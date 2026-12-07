@@ -1,0 +1,27 @@
+# PostgreSQL propio de ResultarAPP. Aislado de otros proyectos:
+# nombre de proyecto, contenedor, volumen y puerto exclusivos (5435).
+# Las credenciales vienen del archivo `.env` (no versionado); ver `.env.example`.
+name: resultarapp
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: resultarapp_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-resultarapp}
+      POSTGRES_USER: ${POSTGRES_USER:-resultarapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - resultarapp_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-resultarapp} -d ${POSTGRES_DB:-resultarapp}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  resultarapp_pgdata:
+    name: resultarapp_pgdata

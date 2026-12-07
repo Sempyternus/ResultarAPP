@@ -1,0 +1,37 @@
+# TODO — tablero único
+Una sola lista, dividida en fases chicas. Marcar `[x]` al terminar; no borrar ítems hechos. Un frente (backend **o** Android) por sesión.
+
+## Fase 0 — Preparación (Sesión 1)
+- [x] Settings de Claude, CLAUDE.md, docs base, archivos open source, skill handoff-pm
+- [x] `LICENSE` con texto oficial AGPLv3 (descargado de gnu.org con OK del PM)
+- [ ] Configurar Git local (alias + noreply) y crear repo público — **espera OK del PM**
+- [x] Elegir stack Android (ADR-001): Kotlin + Jetpack Compose
+
+## Fase 1 — Backend esqueleto (Sesión 2)
+- [ ] `backend/pyproject.toml` (FastAPI, Pydantic v2, SQLModel, pytest, ruff) — **pedir OK antes de instalar**
+- [ ] Entorno virtual aislado + `GET /health` en puerto 8010 + 1 test
+- [ ] Modelos de dominio: Draw, Game, Jurisdiction, Money (centavos), trazabilidad (`source_url`, `fetched_at`, estado, hash)
+
+## Fase 2 — Base de datos
+- [ ] `docker-compose.yml` solo PostgreSQL en 5435 (volumen propio) — pedir OK
+- [ ] Migraciones (Alembic) y repositorio de sorteos
+
+## Fase 3 — Adaptadores (vertical slice)
+- [ ] Interfaz de adaptador + registro de plugins
+- [ ] Adaptador Quini 6 con fixtures + tests offline
+- [ ] Adaptador Quiniela (1 jurisdicción) con fixtures + tests offline
+- [ ] Carga manual validada (`manual` → `verified`)
+
+## Fase 4 — Motor de verificación
+- [ ] Verificación Quini 6 (tradicional y modalidades)
+- [ ] Verificación Quiniela (cifras y rangos)
+- [ ] Endpoint `POST /checks` + revisión adversarial (dinero)
+
+## Fase 5 — App Android (sesión aparte)
+- [ ] Esqueleto según ADR-001
+- [ ] Pantallas: resultados, cargar jugada, resultado de verificación, descargo visible
+
+## Fase 6 — Ampliación
+- [ ] Loto Plus, Brinco, Telekino, más provincias
+- [ ] Escaneo QR/foto
+- [ ] Publicación Play Store

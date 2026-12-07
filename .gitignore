@@ -1,0 +1,57 @@
+# ---------- Secretos ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+google-services.json
+secrets/
+.claude/settings.local.json
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# ---------- Android / Gradle ----------
+.gradle/
+local.properties
+*.apk
+*.aab
+*.dex
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+# Flutter (por si se elige en ADR-001)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+
+# ---------- Docker ----------
+docker-compose.override.yml
+pgdata/
+*.volume/
+
+# ---------- Sistema / editores ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+*.swp

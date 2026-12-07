@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env*)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Read(./**/google-services.json)",
+
+      "Read(./**/.venv/**)",
+      "Read(./**/venv/**)",
+      "Read(./**/__pycache__/**)",
+      "Read(./**/.pytest_cache/**)",
+      "Read(./**/.mypy_cache/**)",
+      "Read(./**/.ruff_cache/**)",
+      "Read(./**/htmlcov/**)",
+      "Read(./**/*.egg-info/**)",
+
+      "Read(./**/.gradle/**)",
+      "Read(./**/build/**)",
+      "Read(./**/*.apk)",
+      "Read(./**/*.aab)",
+      "Read(./**/*.dex)",
+      "Read(./**/*.png)",
+      "Read(./**/*.webp)",
+      "Read(./**/*.jpg)",
+
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  }
+}

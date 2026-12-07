@@ -4,7 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, col, select
 
 from resultarapp.db.tables import DrawRow, natural_key
-from resultarapp.domain import Draw, Game, Shift
+from resultarapp.domain import Draw, Game, Shift, VerificationStatus
 
 
 class DuplicateDrawError(Exception):
@@ -33,6 +33,23 @@ class DrawRepository:
         key = natural_key(game.value, jurisdiction, shift.value if shift else None, drawn_at)
         row = self._find(key)
         return row.to_domain() if row else None
+
+    def set_status(
+        self,
+        game: Game,
+        jurisdiction: str | None,
+        shift: Shift | None,
+        drawn_at: datetime,
+        status: VerificationStatus,
+    ) -> Draw | None:
+        key = natural_key(game.value, jurisdiction, shift.value if shift else None, drawn_at)
+        row = self._find(key)
+        if row is None:
+            return None
+        row.status = status.value
+        self.session.add(row)
+        self.session.commit()
+        return row.to_domain()
 
     def list_recent(self, game: Game | None = None, limit: int = 50) -> list[Draw]:
         stmt = select(DrawRow).order_by(col(DrawRow.drawn_at).desc()).limit(limit)

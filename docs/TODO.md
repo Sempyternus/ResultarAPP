@@ -19,10 +19,11 @@ Una sola lista, dividida en fases chicas. Marcar `[x]` al terminar; no borrar í
 - [ ] Limpiar `DATABASE_URL` obsoleta de `.env.example`
 
 ## Fase 3 — Adaptadores (vertical slice)
-- [ ] Interfaz de adaptador + registro de plugins
-- [ ] Adaptador Quini 6 con fixtures + tests offline
+- [x] Interfaz de adaptador + registro de plugins (+ `ingest()` y guardia anti-red en tests)
+- [ ] Adaptador Quini 6 automático con fixtures + tests offline (diferido: falta fuente oficial en regla)
 - [ ] Adaptador Quiniela (1 jurisdicción) con fixtures + tests offline
-- [ ] Carga manual validada (`manual` → `verified`)
+- [x] Carga manual validada (`manual` → `verified`) por CLI, Quini 6 y Quiniela
+- [ ] API de escritura para carga manual (requiere autenticación; hoy solo CLI)
 
 ## Fase 4 — Motor de verificación
 - [ ] Verificación Quini 6 (tradicional y modalidades)

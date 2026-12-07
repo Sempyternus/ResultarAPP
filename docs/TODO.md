@@ -8,9 +8,10 @@ Una sola lista, dividida en fases chicas. Marcar `[x]` al terminar; no borrar í
 - [x] Elegir stack Android (ADR-001): Kotlin + Jetpack Compose
 
 ## Fase 1 — Backend esqueleto (Sesión 2)
-- [ ] `backend/pyproject.toml` (FastAPI, Pydantic v2, SQLModel, pytest, ruff) — **pedir OK antes de instalar**
-- [ ] Entorno virtual aislado + `GET /health` en puerto 8010 + 1 test
-- [ ] Modelos de dominio: Draw, Game, Jurisdiction, Money (centavos), trazabilidad (`source_url`, `fetched_at`, estado, hash)
+- [x] `backend/pyproject.toml` (FastAPI, Pydantic v2, pytest, ruff; SQLModel se suma en Fase 2)
+- [x] Entorno virtual aislado + `GET /health` en puerto 8010 + tests
+- [x] Modelos de dominio base: Draw, Game, Shift, Centavos, trazabilidad (`source_url`, `fetched_at`, estado, hash)
+- [ ] Modelar jurisdicciones como entidad (hoy es un string libre)
 
 ## Fase 2 — Base de datos
 - [ ] `docker-compose.yml` solo PostgreSQL en 5435 (volumen propio) — pedir OK
